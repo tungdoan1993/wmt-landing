@@ -70,7 +70,7 @@ Put each domain in `markets/<market>/market.json` → `siteUrl` (enables hreflan
 - Telegram is the primary action everywhere: header, hero (pulsing), Telegram section, final call to action, closing pop-up (20s / exit intent / 60% scroll on mobile, once per session), floating button (desktop), sticky bar (mobile).
 - Every Telegram and register link says which button was clicked (`utm_content`) and carries the visitor's ad source (`utm_source`, `utm_campaign`) into BotHelp and registration.
 - Payout video loads only after a click (fast first load). **Iran plays a self-hosted MP4** (`assets/video/iran-payout.mp4`, 720p, ~20 MB) because YouTube is filtered in Iran; Ethiopia uses YouTube until an MP4 is added (`markets/ethiopia/market.json` → `video.file`).
-- Accounts limited to $10K–$50K: Challenge $45 / $100 / $175 · Instant 51010 $76 / $196 / $302.
+- Accounts limited to $10K–$50K: **1-phase Challenge** $45 / $115 / $225 · Instant 51010 $76 / $196 / $302. Challenge rules (one target, daily loss, max loss) live in `packages/challenge/data.json`. Source notes: [docs/challenge-1phase-2026-11-28.md](docs/challenge-1phase-2026-11-28.md).
 - Events for GA4/GTM and Meta Pixel: `telegram_click` (Pixel `Lead`), `register_click` (Pixel `InitiateCheckout`), `package_tab`, `video_play`, `popup_open`.
 
 ## Before launch

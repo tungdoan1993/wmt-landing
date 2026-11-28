@@ -1,10 +1,10 @@
 {
   "name": "Challenge",
-  "kind": "2-phase Challenge",
-  "lead": "Lowest cost. Pass 2 phases, earn up to {{maxSplit}} — and get your fee back.",
+  "kind": "1-phase Challenge",
+  "lead": "Lowest cost. Pass one phase, then earn up to {{maxSplit}} when funded.",
   "points": [
-    "Targets: Phase 1 {{p1}} · Phase 2 {{p2}}",
-    "Earn {{challengeSplit}} in Phase 2, {{maxSplit}} when funded",
-    "Fee refunded once you reach {{refundAt}}"
+    "One target: {{challengeTarget}}",
+    "Daily loss limit {{dailyLoss}} · Max loss {{maxLoss}}",
+    "Up to {{maxSplit}} reward share when funded"
   ]
 }
