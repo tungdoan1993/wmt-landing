@@ -38,12 +38,12 @@ export const SINGLE = process.env.MARKET || (process.argv.find((a) => a.startsWi
 const RTL = new Set(['fa', 'ar', 'ur']);
 const LANG_NAME = { en: 'English', fa: 'فارسی', am: 'አማርኛ' };
 const OG_LOCALE = { en: 'en_US', fa: 'fa_IR', am: 'am_ET' };
-// Variable-font files the Google stylesheet actually requests (latin / arabic / ethiopic).
-// Preload matches that URL so the LCP heading font starts before CSS is parsed.
+// woff2 files Chrome requests from the Google stylesheet (verified against a preview trace).
+// Amharic is omitted: Google serves a different Noto file per client, and a hardcoded
+// preload downloaded ~200KB the stylesheet did not use.
 const FONT_PRELOAD = {
   en: 'https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2',
-  fa: 'https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2',
-  am: 'https://fonts.gstatic.com/l/font?kit=7cHav50vjIepfJVOZZgcpQ5B9FBTH9KGNfhSTgtoow1KVnIvyBoMSzUMacb-T35OK8Lo4JcG9SxobEJR61-dYxXEq6g&skey=ffb43d40b37ef98b&v=v50'
+  fa: 'https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2'
 };
 const FONTS = {
   base: 'family=Poppins:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700',
@@ -346,7 +346,7 @@ export function renderPage({ market, lang, out }) {
     : '';
   const image = siteBase(market) ? `${siteBase(market)}/${market.video.thumb}` : `${root}${market.video.thumb}`;
   const font = fontHref(lang);
-  const preloadFont = FONT_PRELOAD[lang] || FONT_PRELOAD.en;
+  const preloadFont = FONT_PRELOAD[lang] || '';
   const locales = market.languages.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l] || l}">`).join('\n');
   return `<!doctype html>
 <html lang="${lang}" dir="${RTL.has(lang) ? 'rtl' : 'ltr'}">
@@ -374,7 +374,7 @@ ${locales}
 <link rel="icon" href="${root}assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="${esc(preloadFont)}" as="font" type="font/woff2" crossorigin>
+${preloadFont ? `<link rel="preload" href="${esc(preloadFont)}" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="preload" href="${esc(font)}" as="style">
 <link rel="stylesheet" href="${esc(font)}">
 <link rel="stylesheet" href="${root}assets/site.css">
