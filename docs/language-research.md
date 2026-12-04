@@ -7,10 +7,11 @@
 | Prop firm | پراپ فرم / شرکت پراپ | پراپ فرم (title, SEO) | Most-searched term ("بهترین پراپ برای ایرانیان") |
 | Funded account | حساب فاند شده / حساب فاندد | حساب فاند شده مجازی | Standard term; "مجازی" keeps compliance |
 | Get funded | فاند شدن | فاند شوید | Headline verb |
-| 2-phase challenge | چالش دومرحله‌ای | چالش دومرحله‌ای | Standard |
+| 1-phase challenge | چالش یک‌مرحله‌ای | چالش یک‌مرحله‌ای | Draft for the current offer. Replaces چالش دومرحله‌ای. Native review required |
+| 2-phase challenge | چالش دومرحله‌ای | (removed from the page) | Previous offer term |
 | Instant funding | فاند فوری / حساب فوری | فاند فوری | Short, clear |
 | Profit target | هدف سود / تارگت | هدف | "سود" (profit) avoided for compliance |
-| Drawdown | دراداون روزانه / حداکثر دراداون | (not on the lean page) | For the bot / FAQ if needed |
+| Drawdown | دراداون روزانه / حداکثر دراداون | دراداون روزانه / حداکثر دراداون | On the 1-phase Challenge card. Native review required |
 | Profit split | تقسیم سود | سهم پاداش | Compliance: reward, not profit |
 | Payout / withdrawal | برداشت / برداشت سود / درخواست برداشت | برداشت | Natural; "سود" dropped |
 | Consistency rule | قانون ثبات | (bot / FAQ) | — |
@@ -36,6 +37,8 @@ Sources: fxnx.com Farsi articles on one- vs two-step challenges and on withdrawa
 | Reward | ሽልማት | ሽልማት / የሽልማት ድርሻ |
 | Payout | ክፍያ | ክፍያ |
 | Profit | ትርፍ | not used (compliance) |
+| 1-phase challenge | ባለ 1 ደረጃ ቻሌንጅ | ባለ 1 ደረጃ ቻሌንጅ | Draft. Replaces ባለ 2 ደረጃ ቻሌንጅ. Native review required |
+| Daily / max loss | — | የዕለት የኪሳራ ገደብ / ከፍተኛ ኪሳራ | Draft on the Challenge card. Native review required |
 
 Notes: Ethiopian traders learn mainly through Telegram groups and Amharic YouTube, pay through slow international bank transfers or crypto P2P, and test the payment cycle with the smallest account first — so the page leads with Telegram, the $45 entry and fast payouts. Prime trading hours (London/New York) fall at 11:00–24:00 EAT.
 

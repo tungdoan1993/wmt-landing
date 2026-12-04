@@ -7,7 +7,7 @@
     },
     {
       "q": "Do I need experience?",
-      "a": "No. Start with the Challenge from {{challengeFrom}} — two clear phases and a {{challengeSplit}} reward share already in Phase 2."
+      "a": "No. Start with the 1-phase Challenge from {{challengeFrom}} — one {{challengeTarget}} target, then up to {{maxSplit}} reward share when funded."
     },
     {
       "q": "How fast do I get paid?",

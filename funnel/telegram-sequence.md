@@ -36,12 +36,12 @@ Ad / organic ──► Landing page ──► [Telegram button] ──► BotHel
 | E4 | Recommendation (matrix below) + register button + "Talk to an advisor" | Register · Advisor | `rec_*`, `clicked_register` on click |
 | E5 | No answer for 10 min at any step | resend the step once | — |
 
-**Recommendation matrix** (prices = `packages/*/data.json`; update both together)
+**Recommendation matrix** (prices = `packages/*/data.json`; update both together). Challenge means the **1-phase** package.
 
 | | Under $100 | $100–$200 | Over $200 |
 |---|---|---|---|
-| **New** | Challenge $10K — $45 (`rec_ch10`) | Challenge $25K — $100 (`rec_ch25`) | Challenge $25K — $100 (`rec_ch25`) |
-| **Some experience** | Challenge $10K — $45 (`rec_ch10`) | Instant $10K — $76 (`rec_in10`) | Instant $25K — $196 (`rec_in25`) |
+| **New** | 1-phase Challenge $10K — $45 (`rec_ch10`) | 1-phase Challenge $25K — $115 (`rec_ch25`) | 1-phase Challenge $25K — $115 (`rec_ch25`) |
+| **Some experience** | 1-phase Challenge $10K — $45 (`rec_ch10`) | Instant $10K — $76 (`rec_in10`) | Instant $25K — $196 (`rec_in25`) |
 | **Experienced** | Instant $10K — $76 (`rec_in10`) | Instant $10K — $76 (`rec_in10`) | Instant $25K — $196 (`rec_in25`) + `hot` |
 
 ---
@@ -54,7 +54,7 @@ Stop the sequence the moment `registered` is set (by the sales team or a CRM web
 |---|---|---|---|
 | D0 +1h | Remove friction | "Here's your plan again" + 3-step how-to | Register |
 | D1 | Proof | Market payout video (Iran: $10,116.79 interview · Ethiopia: payout video) | Register |
-| D3 | Objection | "Not an investment — one fee, simulated account, fee refunded at 6% (Challenge)" | Register · Advisor |
+| D3 | Objection | "Not an investment — one fee, simulated account. 1-phase Challenge: one target, reward share up to 90% when funded" | Register · Advisor |
 | D5 | Social / community | Short trader story or FAQ answer from the advisor | Advisor |
 | D7 | Offer | Current official promotion (only if one is live) — otherwise Instant "first reward after 1 day" angle | Register |
 | D14 | Last nudge | "Still thinking? Reply with your question" | Advisor |
@@ -91,8 +91,8 @@ Use `{name}` = subscriber first name, `{plan}` = recommended package text, `{lin
 `{plan}` texts:
 | Tag | EN | FA | AM |
 |---|---|---|---|
-| rec_ch10 | $10K Challenge — $45 | چالش $10K — $45 | የ$10K ቻሌንጅ — $45 |
-| rec_ch25 | $25K Challenge — $100 | چالش $25K — $100 | የ$25K ቻሌንጅ — $100 |
+| rec_ch10 | 1-phase $10K Challenge — $45 | چالش یک‌مرحله‌ای $10K — $45 | ባለ 1 ደረጃ የ$10K ቻሌንጅ — $45 |
+| rec_ch25 | 1-phase $25K Challenge — $115 | چالش یک‌مرحله‌ای $25K — $115 | ባለ 1 ደረጃ የ$25K ቻሌንጅ — $115 |
 | rec_in10 | $10K Instant account — $76 | حساب فاند فوری $10K — $76 | የ$10K ፈጣን ሂሳብ — $76 |
 | rec_in25 | $25K Instant account — $196 | حساب فاند فوری $25K — $196 | የ$25K ፈጣን ሂሳብ — $196 |
 
@@ -107,9 +107,9 @@ Use `{name}` = subscriber first name, `{plan}` = recommended package text, `{lin
 - **AM:** እውነተኛ ነጋዴ፣ እውነተኛ ክፍያ 🎥 እንዴት እንደተሳካለት ይመልከቱ፦ {video}
 
 ### D3 — Objection
-- **EN:** Quick reminder: this is not an investment. You pay one fee, trade a simulated account and, on the Challenge, get your fee back once you reach 6%. Questions? Tap "Advisor".
-- **FA:** یادآوری کوتاه: این سرمایه‌گذاری نیست. یک‌بار هزینه می‌پردازید، با حساب شبیه‌سازی‌شده ترید می‌کنید و در چالش، با رسیدن به 6% هزینه‌تان برمی‌گردد. سؤالی دارید؟ «مشاور» را بزنید.
-- **AM:** አጭር ማስታወሻ፦ ይህ ኢንቨስትመንት አይደለም። አንድ ጊዜ ይከፍላሉ፣ በማስመሰያ ሂሳብ ይገበያያሉ፣ በቻሌንጅ ደግሞ 6% ሲደርሱ ክፍያዎ ይመለሳል። ጥያቄ አለዎት? «አማካሪ»ን ይጫኑ።
+- **EN:** Quick reminder: this is not an investment. You pay one fee and trade a simulated account. The Challenge is one phase; reward share is up to 90% when you are funded. Questions? Tap "Advisor".
+- **FA:** یادآوری کوتاه: این سرمایه‌گذاری نیست. یک‌بار هزینه می‌پردازید و با حساب شبیه‌سازی‌شده ترید می‌کنید. چالش یک‌مرحله‌ای است و در حساب فاند شده سهم پاداش تا 90% است. سؤالی دارید؟ «مشاور» را بزنید.
+- **AM:** አጭር ማስታወሻ፦ ይህ ኢንቨስትመንት አይደለም። አንድ ጊዜ ይከፍላሉ እና በማስመሰያ ሂሳብ ይገበያያሉ። ቻሌንጁ ባለ 1 ደረጃ ነው፤ ከተደገፉ በኋላ የሽልማት ድርሻ እስከ 90% ነው። ጥያቄ አለዎት? «አማካሪ»ን ይጫኑ።
 
 ### D7 — Offer (only with a live official promotion)
 - **EN:** 🎁 Bot members first: {promo_text} — until {promo_end}. Use it here 👉 {link}
