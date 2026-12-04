@@ -39,8 +39,8 @@ const RTL = new Set(['fa', 'ar', 'ur']);
 const LANG_NAME = { en: 'English', fa: 'فارسی', am: 'አማርኛ' };
 const FONTS = {
   base: 'family=Poppins:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700',
-  fa: '&family=Vazirmatn:wght@400;500;700;800',
-  am: '&family=Noto+Sans+Ethiopic:wght@400;500;700;800'
+  fa: '&family=Vazirmatn:wght@400;500;600;700;800',
+  am: '&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800'
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

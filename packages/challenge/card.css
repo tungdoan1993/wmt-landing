@@ -4,7 +4,7 @@
 .pkg-yellow.is-featured { border-color: var(--yellow); }
 .pkg-green.is-featured { border-color: var(--green); }
 .pkg-kind { color: var(--muted); font-size: 14px; font-weight: 600; }
-.pkg-size { font-family: 'Poppins', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.pkg-size { font-family: 'Poppins', sans-serif; font-size: 2.6rem; font-weight: 600; line-height: 1; }
 .pkg-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; color: var(--faint); font-size: 14px; }
 .pkg-price strong { font-family: 'Poppins', sans-serif; font-size: 2rem; }
 .pkg-yellow .pkg-price strong { color: var(--yellow); }
