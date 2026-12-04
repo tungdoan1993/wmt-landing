@@ -11,6 +11,6 @@
   "note": "No spam. Leave anytime.",
   "chat1": "Welcome! Have you traded a funded account before?",
   "chat2": "No, first time",
-  "chat3": "Great start. The {{challengeFrom}} Challenge fits you best — and you earn {{challengeSplit}} in Phase 2.",
+  "chat3": "Great start. The {{challengeFrom}} 1-phase Challenge fits you best — up to {{maxSplit}} reward share when funded.",
   "chat4": "Get my plan"
 }

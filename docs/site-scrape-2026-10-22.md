@@ -1,9 +1,13 @@
 # wemastertrade.com — content inventory (scraped 22 Oct 2026)
 
+> **Update 28 Nov 2026.** The landing Challenge tab now uses the official **1-phase** package, not the 2-phase program in section 1. Current figures and what was left off the page: [challenge-1phase-2026-11-28.md](challenge-1phase-2026-11-28.md). Section 1 below is the 22 Oct 2026 inventory and is kept as history.
+
+
+
 Sources: wemastertrade.com (served as `/us/` from a US location), wemastertrade-mena.com (UAE), faq.wemastertrade.com.
 **Prices are region-specific.** wemastertrade.com redirects by location (UAE visitors land on wemastertrade-mena.com).
 
-## 1. Challenge (2-phase)
+## 1. Challenge (2-phase) — as published on 22 Oct 2026; no longer the landing offer
 
 | | $10K | $25K | $50K | $100K |
 |---|---|---|---|---|

@@ -11,7 +11,6 @@
   },
   "vars": {
     "maxSplit": "90%",
-    "challengeSplit": "30%",
     "payoutHours": "24",
     "quizQuestions": "2",
     "year": "2026"
