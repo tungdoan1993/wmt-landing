@@ -13,7 +13,7 @@
         v.src = src;
         v.controls = true;
         v.playsInline = true;
-        v.preload = 'auto';
+        v.preload = 'none';
         v.poster = btn.querySelector('img').src;
         v.setAttribute('aria-label', btn.getAttribute('aria-label') || 'Video');
         box.appendChild(v);

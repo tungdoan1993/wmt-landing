@@ -37,6 +37,14 @@ export const config = readJson('site.config.json');
 export const SINGLE = process.env.MARKET || (process.argv.find((a) => a.startsWith('--market=')) || '').split('=')[1] || '';
 const RTL = new Set(['fa', 'ar', 'ur']);
 const LANG_NAME = { en: 'English', fa: 'فارسی', am: 'አማርኛ' };
+const OG_LOCALE = { en: 'en_US', fa: 'fa_IR', am: 'am_ET' };
+// Variable-font files the Google stylesheet actually requests (latin / arabic / ethiopic).
+// Preload matches that URL so the LCP heading font starts before CSS is parsed.
+const FONT_PRELOAD = {
+  en: 'https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2',
+  fa: 'https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2',
+  am: 'https://fonts.gstatic.com/l/font?kit=7cHav50vjIepfJVOZZgcpQ5B9FBTH9KGNfhSTgtoow1KVnIvyBoMSzUMacb-T35OK8Lo4JcG9SxobEJR61-dYxXEq6g&skey=ffb43d40b37ef98b&v=v50'
+};
 const FONTS = {
   base: 'family=Poppins:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700',
   fa: '&family=Vazirmatn:wght@400;500;600;700;800',
@@ -101,6 +109,80 @@ function textToAttr(value, vars, where) {
 }
 
 const relRoot = (out) => '../'.repeat(out.split('/').length - 1);
+
+function siteBase(market) {
+  return (market.siteUrl || config.siteUrl || '').replace(/\/$/, '');
+}
+function pageUrl(market, lang) {
+  const base = siteBase(market);
+  return base ? base + '/' + pageDir(market, lang) : '';
+}
+function fontHref(lang) {
+  return 'https://fonts.googleapis.com/css2?' + FONTS.base + (FONTS[lang] || '') + '&display=swap';
+}
+function trackingEnabled() {
+  const t = config.tracking || {};
+  return Boolean(t.gtmId || t.metaPixelId);
+}
+
+function securityHeaders() {
+  const { gtmId, metaPixelId } = config.tracking || {};
+  const script = ["'self'"];
+  const connect = ["'self'"];
+  const img = ["'self'", 'data:'];
+  const frame = ["'self'", 'https://www.youtube-nocookie.com', 'https://www.youtube.com'];
+  if (gtmId) {
+    script.push('https://www.googletagmanager.com', "'unsafe-inline'");
+    connect.push('https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com');
+    img.push('https://www.google-analytics.com', 'https://www.googletagmanager.com');
+  }
+  if (metaPixelId) {
+    script.push('https://connect.facebook.net', "'unsafe-inline'");
+    connect.push('https://www.facebook.com', 'https://connect.facebook.net');
+    img.push('https://www.facebook.com');
+  }
+  const uniq = (list) => [...new Set(list)].join(' ');
+  const csp = [
+    "default-src 'self'",
+    `script-src ${uniq(script)}`,
+    "style-src 'self' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    `img-src ${uniq(img)}`,
+    "media-src 'self'",
+    `frame-src ${uniq(frame)}`,
+    `connect-src ${uniq(connect)}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' https://my.wemastertrade.com https://t.me https://r.bothelp.io",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests'
+  ].join('; ');
+  return [
+    '/*',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '  X-Frame-Options: DENY',
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    `  Content-Security-Policy: ${csp}`,
+    ''
+  ].join('\n');
+}
+
+function writeSeoFiles(pages) {
+  if (!SINGLE) return;
+  const market = pages[0] && pages[0].market;
+  const base = market && siteBase(market);
+  if (!base) return;
+  const xDefault = pageUrl(market, market.languages[0]);
+  const urls = pages.map((p) => {
+    const loc = pageUrl(p.market, p.lang);
+    const alternates = pages.map((q) => `    <xhtml:link rel="alternate" hreflang="${q.lang}" href="${esc(pageUrl(q.market, q.lang))}"/>`).join('\n');
+    return `  <url>\n    <loc>${esc(loc)}</loc>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(xDefault)}"/>\n  </url>`;
+  }).join('\n');
+  writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+  writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
+}
 
 export function telegramLink(market, lang, place) {
   const tg = market.telegram;
@@ -167,19 +249,49 @@ function renderLangSwitch(ctx) {
   const m = ctx.market;
   return `<nav class="lang-switch" aria-label="${textToAttr(ctx.text.langLabel, ctx.vars, 'header langLabel')}">` + m.languages.map((l) => {
     const href = (ctx.root + pageDir(m, l)) || './';
-    return `<a href="${href}" lang="${l}" hreflang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${LANG_NAME[l]}</a>`;
+    return `<a href="${href}" lang="${l}" hreflang="${l}"${l === ctx.lang ? ' aria-current="page"' : ''}>${LANG_NAME[l]}</a>`;
   }).join('') + '</nav>';
+}
+
+const IMG_WIDTHS = [640, 800];
+const IMG_SIZES = '(max-width: 768px) calc(100vw - 48px), 520px';
+
+function imageVariants(file) {
+  if (!file) return [];
+  if (!/\.(jpe?g|png|webp)$/i.test(file)) return [file];
+  const out = [file, ...IMG_WIDTHS.map((w) => file.replace(/(\.\w+)$/, `-${w}$1`))];
+  if (/\.jpe?g$/i.test(file)) {
+    const webp = file.replace(/\.jpe?g$/i, '.webp');
+    out.push(webp, ...IMG_WIDTHS.map((w) => file.replace(/\.jpe?g$/i, `-${w}.webp`)));
+  }
+  return out;
+}
+function srcsetFor(root, file, ext) {
+  const rels = [];
+  for (const w of IMG_WIDTHS) {
+    const rel = file.replace(/(\.\w+)$/, `-${w}${ext}`);
+    if (exists(rel)) rels.push(`${root}${esc(rel)} ${w}w`);
+  }
+  const full = file.replace(/(\.\w+)$/, ext);
+  if (exists(full)) rels.push(`${root}${esc(full)} 960w`);
+  return rels.join(', ');
 }
 
 function renderVideo(ctx) {
   // Self-hosted MP4 when market.json → video.file is set (works where YouTube is blocked), else YouTube.
+  // The file is not requested until the visitor clicks play (see sections/hero/section.js).
   const v = ctx.market.video;
   const alt = textToAttr(ctx.text.videoCaption, ctx.vars, 'hero videoCaption');
   const label = textToAttr(ctx.text.videoLabel, ctx.vars, 'hero videoLabel');
   const src = v.file ? `data-src="${ctx.root}${esc(v.file)}"` : `data-youtube="${esc(v.youtubeId)}"`;
   const fallback = v.file ? `${ctx.root}${esc(v.file)}` : `https://www.youtube.com/watch?v=${esc(v.youtubeId)}`;
+  const jpg = srcsetFor(ctx.root, v.thumb, v.thumb.match(/\.\w+$/)[0]);
+  const webp = srcsetFor(ctx.root, v.thumb, '.webp');
+  const sizes = ` sizes="${IMG_SIZES}"`;
+  const source = webp ? `<source type="image/webp" srcset="${webp}"${sizes}>` : '';
   return `<button type="button" class="video" ${src} aria-label="${label}">
-<img src="${ctx.root}${esc(v.thumb)}" alt="${alt}" width="960" height="540" fetchpriority="high">
+<picture>${source}
+<img src="${ctx.root}${esc(v.thumb)}"${jpg ? ` srcset="${jpg}"${sizes}` : ''} alt="${alt}" width="960" height="540" decoding="async" fetchpriority="high"></picture>
 <span class="play" aria-hidden="true">${ICONS.play}</span></button>
 <noscript><a href="${fallback}">${label}</a></noscript>`;
 }
@@ -205,41 +317,76 @@ export function renderPage({ market, lang, out }) {
   const root = relRoot(out);
   const marketText = market.i18n[lang] || {};
   const values = { ...vars, lang, market: market.code };
-  const body = config.sections.map((name) => {
+  const BEFORE = new Set(['header', 'promo-bar']);
+  const AFTER = new Set(['footer', 'sticky-bar', 'popup']);
+  const before = [], mid = [], after = [];
+  for (const name of config.sections) {
     const dir = `sections/${name}`;
     const text = merge(sectionText(name, lang), marketText[name]);
-    return render(readText(`${dir}/section.html`), { market, lang, vars, root, dir, text, values }, `${dir} (${lang})`);
-  }).join('\n');
+    const html = render(readText(`${dir}/section.html`), { market, lang, vars, root, dir, text, values }, `${dir} (${lang})`);
+    if (BEFORE.has(name)) before.push(html);
+    else if (AFTER.has(name)) after.push(html);
+    else mid.push(html);
+  }
+  const headerI18n = merge(sectionText('header', lang), marketText.header);
+  const skip = textToAttr(headerI18n.skip, vars, 'header.skip');
   const meta = merge(readJson(`sections/header/i18n/${lang}.json`).meta, marketText.meta);
+  const title = textToAttr(meta.title, vars, 'meta.title');
+  const description = textToAttr(meta.description, vars, 'meta.description');
   const runtime = {
     lang, market: market.code, popup: config.popup,
-    promo: config.promo.enabled ? config.promo : null
+    promo: config.promo.enabled ? config.promo : null,
+    tracking: trackingEnabled()
   };
-  const siteUrl = market.siteUrl || config.siteUrl;
-  const hreflang = siteUrl
-    ? market.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(siteUrl.replace(/\/$/, ''))}/${pageDir(market, l)}">`).join('\n')
+  const canonical = pageUrl(market, lang);
+  const xDefault = pageUrl(market, market.languages[0]);
+  const hreflang = canonical
+    ? market.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(pageUrl(market, l))}">`).join('\n')
+      + `\n<link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">`
     : '';
+  const image = siteBase(market) ? `${siteBase(market)}/${market.video.thumb}` : `${root}${market.video.thumb}`;
+  const font = fontHref(lang);
+  const preloadFont = FONT_PRELOAD[lang] || FONT_PRELOAD.en;
+  const locales = market.languages.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l] || l}">`).join('\n');
   return `<!doctype html>
 <html lang="${lang}" dir="${RTL.has(lang) ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${textToAttr(meta.title, vars, 'meta.title')}</title>
-<meta name="description" content="${textToAttr(meta.description, vars, 'meta.description')}">
-<meta property="og:title" content="${textToAttr(meta.title, vars, 'meta.title')}">
-<meta property="og:description" content="${textToAttr(meta.description, vars, 'meta.description')}">
-<meta property="og:image" content="${root}${esc(market.video.thumb)}">
+<title>${title}</title>
+<meta name="description" content="${description}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
+${hreflang}
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ''}
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta property="og:locale" content="${OG_LOCALE[lang] || lang}">
+${locales}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${esc(image)}">
 <meta name="theme-color" content="#0C0C0C">
 <link rel="icon" href="${root}assets/logo.png">
-${hreflang}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS.base}${FONTS[lang] || ''}&amp;display=swap">
+<link rel="preload" href="${esc(preloadFont)}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${esc(font)}" as="style">
+<link rel="stylesheet" href="${esc(font)}">
 <link rel="stylesheet" href="${root}assets/site.css">
 ${trackingHead()}</head>
 <body>
-${body}
-<script>window.__WMT__=${JSON.stringify(runtime).replace(/</g, '\\u003c')};</script>
+<a class="skip-link" href="#content">${skip}</a>
+${before.join('\n')}
+<main id="content">
+${mid.join('\n')}
+</main>
+${after.join('\n')}
+<script type="application/json" id="wmt-config">${JSON.stringify(runtime).replace(/</g, '\\u003c')}</script>
 <script src="${root}assets/site.js" defer></script>
 </body>
 </html>
@@ -286,10 +433,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (SINGLE) { // a single-market site doesn't ship the other markets' videos
     for (const id of config.markets.filter((x) => x !== SINGLE)) {
       const v = loadMarket(id).video;
-      for (const f of [v.file, v.thumb]) if (f && existsSync(join(DIST, f))) rmSync(join(DIST, f));
+      const files = [v.file, v.thumb].filter(Boolean).flatMap(imageVariants);
+      for (const f of files) if (existsSync(join(DIST, f))) rmSync(join(DIST, f));
     }
   }
   writeFileSync(join(DIST, 'assets/site.css'), bundle('css', 'core/base.css'));
   writeFileSync(join(DIST, 'assets/site.js'), bundle('js', 'core/app.js'));
+  writeFileSync(join(DIST, '_headers'), securityHeaders());
+  writeSeoFiles(pages);
   console.log(`done → dist/${SINGLE ? ` (single site: ${SINGLE})` : ''}`);
 }
