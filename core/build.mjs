@@ -37,11 +37,6 @@ export const config = readJson('site.config.json');
 export const SINGLE = process.env.MARKET || (process.argv.find((a) => a.startsWith('--market=')) || '').split('=')[1] || '';
 const RTL = new Set(['fa', 'ar', 'ur']);
 const LANG_NAME = { en: 'English', fa: 'فارسی', am: 'አማርኛ' };
-const FONTS = {
-  base: 'family=Poppins:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700',
-  fa: '&family=Vazirmatn:wght@400;500;600;700;800',
-  am: '&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800'
-};
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const get = (o, path) => (path === '.' ? o && o['.'] : path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o));
@@ -232,9 +227,6 @@ export function renderPage({ market, lang, out }) {
 <meta name="theme-color" content="#0C0C0C">
 <link rel="icon" href="${root}assets/logo.png">
 ${hreflang}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS.base}${FONTS[lang] || ''}&amp;display=swap">
 <link rel="stylesheet" href="${root}assets/site.css">
 ${trackingHead()}</head>
 <body>
@@ -246,19 +238,21 @@ ${body}
 `;
 }
 
-function renderIndex(pages) {
+export function renderIndex(pages) {
   const markets = config.markets.map(loadMarket);
   const links = markets.map((m) => {
     const h = sectionText('header', m.languages[0]).meta;
     return `<a class="choose" href="${m.path}/" lang="${m.languages[0]}">${LANG_NAME[m.languages[0]]} <span>/ English</span></a>`;
   }).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WeMasterTrade</title><link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${FONTS.base}${FONTS.fa}${FONTS.am}&amp;display=swap"><link rel="stylesheet" href="assets/site.css"></head>
+<link rel="stylesheet" href="assets/site.css"></head>
 <body class="chooser"><main><img src="assets/logo.png" alt="WeMasterTrade" width="128" height="60"><div class="choose-list">${links}</div></main></body></html>`;
 }
 
 function bundle(ext, first) {
-  const parts = [readText(first)];
+  const parts = [];
+  if (ext === 'css') parts.push(readText('core/fonts.css'));
+  parts.push(readText(first));
   for (const name of config.sections) if (exists(`sections/${name}/section.${ext}`)) parts.push(`/* ---- sections/${name} ---- */\n` + readText(`sections/${name}/section.${ext}`));
   for (const p of config.offerPackages) if (exists(`packages/${p}/card.${ext}`)) parts.push(`/* ---- packages/${p} ---- */\n` + readText(`packages/${p}/card.${ext}`));
   return parts.join('\n\n');
@@ -291,5 +285,30 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   writeFileSync(join(DIST, 'assets/site.css'), bundle('css', 'core/base.css'));
   writeFileSync(join(DIST, 'assets/site.js'), bundle('js', 'core/app.js'));
+  assertSelfHostedFonts();
   console.log(`done → dist/${SINGLE ? ` (single site: ${SINGLE})` : ''}`);
+}
+
+// assets/fonts is copied with the rest of assets/ for every market build.
+// Fail the build if those woff2 files did not land in dist, or if a Google Fonts host snuck back in.
+function assertSelfHostedFonts() {
+  const fontDir = join(DIST, 'assets/fonts');
+  const fonts = existsSync(fontDir) ? readdirSync(fontDir).filter((f) => f.endsWith('.woff2')) : [];
+  if (!fonts.length) throw new Error('Self-hosted fonts were not copied to dist/assets/fonts');
+  const css = readFileSync(join(DIST, 'assets/site.css'), 'utf8');
+  for (const m of css.matchAll(/url\(["']?fonts\/([^"')]+)/g)) {
+    if (!existsSync(join(fontDir, m[1]))) throw new Error(`site.css references missing font ${m[1]}`);
+  }
+  const walk = (dir) => {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(html|css)$/.test(f) && /fonts\.(googleapis|gstatic)\.com/.test(readFileSync(p, 'utf8'))) {
+        throw new Error(`Google Fonts host still referenced in ${p}`);
+      }
+    }
+  };
+  walk(DIST);
+  const bytes = fonts.reduce((n, f) => n + statSync(join(fontDir, f)).size, 0);
+  console.log(`fonts → dist/assets/fonts (${fonts.length} woff2, ${bytes} bytes)`);
 }
