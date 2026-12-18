@@ -5,5 +5,6 @@
   },
   "register": "Register",
   "telegram": "Chat on Telegram",
-  "langLabel": "Language"
+  "langLabel": "Language",
+  "skip": "Skip to content"
 }

@@ -39,6 +39,10 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--yellow); }
 a:hover { color: var(--yellow-hover); }
 :focus-visible { outline: 3px solid var(--tg); outline-offset: 3px; }
+@media (max-width: 768px) { html { scroll-padding-bottom: 84px; } }
+.skip-link { position: absolute; inset-inline-start: 12px; top: 8px; z-index: 80; transform: translateY(-150%); background: var(--yellow); color: var(--ink); min-height: 44px; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { transform: none; color: var(--ink); }
+.hero-reg, .final-alt, .popup-alt { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
 .num { direction: ltr; unicode-bidi: isolate; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 24px; }
 .section { padding-block: 80px; }
