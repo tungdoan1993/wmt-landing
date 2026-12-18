@@ -23,7 +23,7 @@
   --radius: 18px;
   --wrap: 1160px;
   --font-head: 'Poppins', system-ui, sans-serif;
-  --font-body: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif; /* faces: core/fonts.css, self-hosted woff2 */
   color-scheme: dark;
 }
 html[lang="fa"] { --font-head: 'Vazirmatn', 'Poppins', sans-serif; --font-body: 'Vazirmatn', 'Montserrat', sans-serif; }

@@ -14,7 +14,7 @@
   },
   "video": {
     "file": "assets/video/iran-payout.mp4",
-    "_file": "Self-hosted MP4 (YouTube is filtered in Iran). 720p H.264, ~20 MB, plays only after a click. Remove 'file' to fall back to YouTube.",
+    "_file": "Self-hosted MP4 (YouTube is filtered in Iran). 720p H.264, ~16.8 MB, plays only after a click. Remove 'file' to fall back to YouTube.",
     "youtubeId": "gLPr75bPn9s",
     "thumb": "assets/video/iran-payout.jpg",
     "amount": "$10,116.79"

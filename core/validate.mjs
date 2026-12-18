@@ -4,7 +4,7 @@
 // · non-compliant wording appears · a page fails to build.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, config, loadMarket, buildVars, pagesList, renderPage } from './build.mjs';
+import { ROOT, config, loadMarket, buildVars, pagesList, renderPage, renderIndex } from './build.mjs';
 
 const errors = [];
 const warnings = [];
@@ -81,9 +81,26 @@ for (const id of config.markets) {
   }
 }
 
-// Every page must build
+// Every page must build, and fonts must be self-hosted (no Google Fonts hosts).
+const GOOGLE_FONTS = /fonts\.(googleapis|gstatic)\.com/;
 for (const page of pagesList()) {
-  try { renderPage(page); } catch (e) { errors.push(`Build failed for ${page.out}: ${e.message}`); }
+  try {
+    const html = renderPage(page);
+    if (GOOGLE_FONTS.test(html)) errors.push(`${page.out} still references Google Fonts`);
+  } catch (e) { errors.push(`Build failed for ${page.out}: ${e.message}`); }
+}
+try {
+  if (GOOGLE_FONTS.test(renderIndex([]))) errors.push('chooser index still references Google Fonts');
+} catch (e) { errors.push(`Chooser failed to build: ${e.message}`); }
+const fontsCssPath = join(ROOT, 'core/fonts.css');
+if (!existsSync(fontsCssPath)) errors.push('core/fonts.css is missing');
+else {
+  const fontsCss = readFileSync(fontsCssPath, 'utf8');
+  if (GOOGLE_FONTS.test(fontsCss)) errors.push('core/fonts.css still references Google Fonts');
+  if (!/font-display:\s*swap/.test(fontsCss)) errors.push('core/fonts.css is missing font-display: swap');
+  for (const m of fontsCss.matchAll(/url\(["']?fonts\/([^"')]+)/g)) {
+    if (!existsSync(join(ROOT, 'assets/fonts', m[1]))) errors.push(`missing self-hosted font assets/fonts/${m[1]}`);
+  }
 }
 
 if (warnings.length) console.log('Warnings:\n  ' + warnings.join('\n  '));
