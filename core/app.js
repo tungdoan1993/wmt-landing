@@ -2,12 +2,26 @@
    Section behaviour (video, tabs, popup, promo) lives in sections/<name>/section.js. */
 (function () {
   var W = window.__WMT__ || {};
+  var cfgEl = document.getElementById('wmt-config');
+  if (cfgEl) {
+    try { W = JSON.parse(cfgEl.textContent); } catch (e) { /* keep fallback */ }
+  }
+  window.__WMT__ = W;
   window.WMT = window.WMT || {};
 
-  /* ---- Tracking: GTM dataLayer + Meta Pixel (only if installed via site.config.json) ---- */
+  /* ---- Tracking: dataLayer + Meta Pixel. No-ops while site.config.json IDs are empty. ---- */
   WMT.track = function (event, params) {
+    if (!W.tracking) return;
     try {
-      var data = Object.assign({ event: event, lp_lang: W.lang, lp_market: W.market }, params || {});
+      var extra = params || {};
+      var data = Object.assign({
+        event: event,
+        market: W.market,
+        lang: W.lang,
+        lp_market: W.market,
+        lp_lang: W.lang,
+        button: extra.button || extra.placement || ''
+      }, extra);
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(data);
       if (typeof window.fbq === 'function') {
@@ -45,6 +59,9 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cta]');
-    if (a) WMT.track(a.getAttribute('data-cta') + '_click', { placement: a.getAttribute('data-place') || '' });
+    if (a) {
+      var place = a.getAttribute('data-place') || '';
+      WMT.track(a.getAttribute('data-cta') + '_click', { button: place, placement: place });
+    }
   });
 })();
