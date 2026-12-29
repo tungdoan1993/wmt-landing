@@ -7,7 +7,7 @@ One goal per page: get the visitor into the **Telegram bot** (lead capture → B
 | Website | Build command | Pages | Telegram bot |
 |---|---|---|---|
 | Iran site | `MARKET=iran node core/build.mjs` | `/` Farsi (RTL) · `/en/` English | @wmtiran_bot |
-| Ethiopia site | `MARKET=ethiopia node core/build.mjs` | `/` Amharic · `/en/` English | @wmtethiopia_bot |
+| Ethiopia site | `MARKET=ethiopia node core/build.mjs` | `/` Amharic · `/en/` English | @wmt_ethiopia_bot |
 
 Without `MARKET`, everything is built into one combined site (`/fa/`, `/am/`, chooser at `/`) — handy for previews.
 
