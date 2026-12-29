@@ -8,9 +8,9 @@
     "en"
   ],
   "telegram": {
-    "bot": "wmtethiopia_bot",
+    "bot": "wmt_ethiopia_bot",
     "bothelpStart": "",
-    "_bothelpStart": "Paste the start code from BotHelp's direct link (tg://resolve?domain=wmtethiopia_bot&start=THIS_PART). When set, buttons use https://r.bothelp.io/tg?... so UTM tags land in BotHelp subscriber fields."
+    "_bothelpStart": "Paste the start code from BotHelp's direct link (tg://resolve?domain=wmt_ethiopia_bot&start=THIS_PART). When set, buttons use https://r.bothelp.io/tg?... so UTM tags land in BotHelp subscriber fields."
   },
   "video": {
     "youtubeId": "42cthiLp3Fo",

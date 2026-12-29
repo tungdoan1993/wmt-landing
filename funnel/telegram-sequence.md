@@ -1,6 +1,6 @@
 # Telegram funnel — BotHelp sequence & promotion plan
 
-Bots: **@wmtiran_bot** (Farsi market) · **@wmtethiopia_bot** (Amharic market)
+Bots: **@wmtiran_bot** (Farsi market) · **@wmt_ethiopia_bot** (Amharic market)
 Goal of the bot: capture every landing-page visitor, recommend one package, send them to **register**, then hand hot leads to a sales advisor and keep everyone else warm with promotions.
 
 ```
