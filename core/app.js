@@ -45,6 +45,9 @@
       // BotHelp: UTM parameters are stored in the subscriber's fields
       ['utm_source', 'utm_campaign', 'utm_term'].forEach(function (k) { if (incoming[k]) url.searchParams.set(k, incoming[k]); });
       if (!url.searchParams.get('utm_source')) url.searchParams.set('utm_source', document.referrer ? 'referral' : 'direct');
+    } else if (url.hostname === 'tg.pulse.is') {
+      // SendPulse: never modify start. Pass utm_source as its own query param.
+      if (incoming.utm_source) url.searchParams.set('utm_source', incoming.utm_source);
     } else if (url.hostname === 't.me') {
       // Plain Telegram link: append the source to the start tag (max 64 chars, A-Z a-z 0-9 _ -)
       if (incoming.utm_source) {

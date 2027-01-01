@@ -68,8 +68,8 @@ Put each domain in `markets/<market>/market.json` → `siteUrl` (enables hreflan
 
 ## Conversion features
 
-- Telegram is the primary action everywhere: header, hero (pulsing), Telegram section, final call to action, closing pop-up (20s / exit intent / 60% scroll on mobile, once per session), floating button (desktop), sticky bar (mobile).
-- Every Telegram and register link says which button was clicked (`utm_content`) and carries the visitor's ad source (`utm_source`, `utm_campaign`) into BotHelp and registration.
+- Telegram is the primary action everywhere: header, hero (pulsing), Telegram section, final call to action, closing pop-up (20s / exit intent / 60% scroll on mobile, once per session), floating button (desktop), sticky bar (mobile). Promo-bar Telegram CTA uses the same tracked link when a promotion is on.
+- Every Telegram button uses a SendPulse tracked link (`https://tg.pulse.is/<bot>?start=…&src=src_<region>_lp<code><lang?>_<placement>`). `site.js` never changes `start` on those links; if the visit has `utm_source`, it is added as a separate `&utm_source=` param. Register links still carry `utm_content` plus the visitor's ad source.
 - Payout video loads only after a click (fast first load). **Iran plays a self-hosted MP4** (`assets/video/iran-payout.mp4`, 720p, ~16.8 MB) because YouTube is filtered in Iran; Ethiopia uses YouTube until an MP4 is added (`markets/ethiopia/market.json` → `video.file`).
 - Accounts limited to $10K–$50K: **1-phase Challenge** $45 / $115 / $225 · Instant 51010 $76 / $196 / $302. Challenge rules (one target, daily loss, max loss) live in `packages/challenge/data.json`. Source notes: [docs/challenge-1phase-2026-11-28.md](docs/challenge-1phase-2026-11-28.md).
 - Events for GA4/GTM and Meta Pixel: `telegram_click` (Pixel `Lead`), `register_click` (Pixel `InitiateCheckout`), `package_tab`, `video_play`, `popup_open`.

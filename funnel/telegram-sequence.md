@@ -15,9 +15,8 @@ Ad / organic ──► Landing page ──► [Telegram button] ──► BotHel
 
 ## 1. BotHelp setup (one time)
 
-1. **Direct link with UTM.** In BotHelp, copy each bot's direct link (`tg://resolve?domain=wmtiran_bot&start=c123…`). Paste the part after `start=` into `markets/<market>/market.json` → `telegram.bothelpStart`, then rebuild.
-   The site then sends visitors through `https://r.bothelp.io/tg?domain=…&start=…&utm_source=…&utm_campaign=…&utm_content=<button>&lp_market=…&lp_lang=…` — BotHelp's documented format for passing UTM tags into subscriber fields. Test one link after setup.
-   *Until the code is pasted, buttons use plain `t.me/<bot>?start=lp_fa_hero` links (the button name is in the start tag).*
+1. **SendPulse tracked links.** Landing Telegram buttons use `https://tg.pulse.is/<bot>?start=<pulseStart>&src=src_<region>_lp<code><lang?>_<placement>`. `pulseStart` lives in `markets/<market>/market.json`. `site.js` never rewrites `start` on `tg.pulse.is` links; if the visit has `utm_source`, it is added as `&utm_source=<value>`.
+   BotHelp `bothelpStart` is unused while these SendPulse links are on.
 2. **Create custom fields** on the subscriber card (BotHelp only stores fields that already exist): `lp_market`, `lp_lang`, `experience`, `budget`, `recommended`, `registered`.
 3. **Tags:** `src_landing`, `lang_fa` / `lang_am` / `lang_en`, `exp_new` / `exp_some` / `exp_pro`, `bud_low` / `bud_mid` / `bud_high`, `rec_ch10` / `rec_ch25` / `rec_in10` / `rec_in25`, `clicked_register`, `registered`, `hot`, `handoff_done`, `promo_optout`.
 4. **Button → placement values** sent by the site (`utm_content`): `header`, `hero`, `telegram_section`, `final`, `popup`, `sticky`, `float`, `promo`. Use them to see which part of the page brings leads.
