@@ -9,8 +9,10 @@
   ],
   "telegram": {
     "bot": "wmtiran_bot",
+    "pulseStart": "6b33863066b6198f25013e07",
+    "pulseRegion": "ir",
     "bothelpStart": "",
-    "_bothelpStart": "Paste the start code from BotHelp's direct link (tg://resolve?domain=wmtiran_bot&start=THIS_PART). When set, buttons use https://r.bothelp.io/tg?... so UTM tags land in BotHelp subscriber fields."
+    "_bothelpStart": "Unused while SendPulse tracked links are on. Telegram buttons use https://tg.pulse.is/<bot>?start=<pulseStart>&src=src_<region>_lp<code><lang?>_<placement>."
   },
   "video": {
     "file": "assets/video/iran-payout.mp4",

@@ -13,7 +13,7 @@
 //   {{t:key}}      text from the section's i18n (escaped; **bold**, *highlight*, {{var}} supported)
 //   {{a:key}}      same, plain text for attributes
 //   {{v:name}}     a variable (shared vars, package vars, market values)
-//   {{tg:place}}   Telegram bot link for a placement (hero, popup, ...)
+//   {{tg:place}}   SendPulse Telegram link for a placement (hero, popup, ...)
 //   {{reg:place}}  registration link for a placement  ({{reg:@name}} = placement taken from value 'name')
 //   {{link:name}}  link from site.config.json → links
 //   {{icon:name}}  inline SVG icon from core/icons.mjs
@@ -145,7 +145,7 @@ function securityHeaders() {
     `connect-src ${uniq(connect)}`,
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self' https://my.wemastertrade.com https://t.me https://r.bothelp.io",
+    "form-action 'self' https://my.wemastertrade.com https://t.me https://r.bothelp.io https://tg.pulse.is",
     "frame-ancestors 'none'",
     'upgrade-insecure-requests'
   ].join('; ');
@@ -178,12 +178,18 @@ function writeSeoFiles(pages) {
 
 export function telegramLink(market, lang, place) {
   const tg = market.telegram;
+  const placement = String(place || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+  if (tg.pulseStart) {
+    const srcLang = lang === market.languages[0] ? market.code : market.code + lang;
+    const src = `src_${tg.pulseRegion}_lp${srcLang}_${placement}`;
+    return `https://tg.pulse.is/${tg.bot}?start=${tg.pulseStart}&src=${src}`;
+  }
   const code = market.code + (lang === market.languages[0] ? '' : '-' + lang);
   if (tg.bothelpStart) {
     const q = new URLSearchParams({ domain: tg.bot, start: tg.bothelpStart, utm_medium: 'landing', utm_content: place, lp_market: market.code, lp_lang: lang });
     return 'https://r.bothelp.io/tg?' + q.toString();
   }
-  return `https://t.me/${tg.bot}?start=lp_${code}_${place}`;
+  return `https://t.me/${tg.bot}?start=lp_${code}_${placement}`;
 }
 export function registerLink(market, lang, place) {
   const q = new URLSearchParams({ utm_source: 'landing', utm_medium: market.code, utm_campaign: 'lp_' + lang, utm_content: place });
