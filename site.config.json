@@ -2,7 +2,7 @@
   "_note": "Global settings. Market-specific settings live in markets/<market>/market.json, package prices in packages/<package>/data.json.",
   "markets": ["iran", "ethiopia"],
   "sections": ["header", "promo-bar", "hero", "proof", "offer", "steps", "telegram", "faq", "final-cta", "footer", "sticky-bar", "popup"],
-  "offerPackages": ["challenge", "instant"],
+  "offerPackages": ["challenge"],
   "links": {
     "register": "https://my.wemastertrade.com/register/",
     "terms": "https://faq.wemastertrade.com/terms-and-conditions/",

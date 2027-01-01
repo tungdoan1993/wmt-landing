@@ -217,21 +217,26 @@ function render(tpl, ctx, where) {
 
 function renderPackages(ctx) {
   const pkgs = config.offerPackages.map(loadPackage);
-  const tabs = pkgs.map((p, i) => {
+  const showTabs = pkgs.length > 1;
+  const tabs = showTabs ? pkgs.map((p, i) => {
     const t = p.i18n(ctx.lang);
     return `<button type="button" class="tab tab-${p.color}" role="tab" id="tab-${p.id}" aria-controls="pkg-${p.id}" aria-selected="${i === 0}">${esc(t.name)}</button>`;
-  }).join('');
+  }).join('') : '';
   const panels = pkgs.map((p, i) => {
     const t = p.i18n(ctx.lang);
     const cards = p.sizes.map((s, j) => render(p.card, {
       ...ctx, dir: `packages/${p.id}`, text: merge(ctx.text, t),
       values: { ...ctx.values, size: s.label, price: money(s.price), list: s.list ? money(s.list) : '', featured: j === p.featured ? 'is-featured' : '', color: p.color, place: `${p.id}_${s.label.replace('$', '')}` }
     }, `packages/${p.id}/card.html`).replace(/<s class="list num">\s*<\/s>/g, '')).join('');
-    return `<div class="pkg-panel" role="tabpanel" id="pkg-${p.id}" aria-labelledby="tab-${p.id}"${i === 0 ? '' : ' hidden'}>
+    const panelAttrs = showTabs
+      ? ` role="tabpanel" id="pkg-${p.id}" aria-labelledby="tab-${p.id}"${i === 0 ? '' : ' hidden'}`
+      : ` id="pkg-${p.id}"`;
+    return `<div class="pkg-panel"${panelAttrs}>
 <p class="pkg-lead">${textToHtml(t.lead, ctx.vars, `packages/${p.id} lead`)}</p>
 <div class="pkg-grid">${cards}</div></div>`;
   }).join('');
-  return `<div class="tabs" role="tablist" aria-label="${textToAttr(ctx.text.tabsLabel, ctx.vars, 'offer tabsLabel')}">${tabs}</div>${panels}`;
+  const tablist = showTabs ? `<div class="tabs" role="tablist" aria-label="${textToAttr(ctx.text.tabsLabel, ctx.vars, 'offer tabsLabel')}">${tabs}</div>` : '';
+  return `${tablist}${panels}`;
 }
 
 // Folder of a market/language page, relative to the site root ('' = the root itself)

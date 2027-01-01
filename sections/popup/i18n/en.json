@@ -2,7 +2,7 @@
   "close": "Close",
   "badge": "Before you go",
   "title": "Get your free plan first",
-  "text": "Our bot finds your best account in {{quizQuestions}} questions and sends you the latest offer.",
+  "text": "Our bot finds your best account in {{quizQuestions}} questions and sends you your plan.",
   "cta": "Open Telegram",
   "alt": "Register now",
   "note": "Free. Leave anytime."

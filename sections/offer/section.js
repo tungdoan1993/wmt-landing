@@ -1,4 +1,4 @@
-/* Challenge / Instant switch (accessible tabs) */
+/* Package switch (accessible tabs). No-ops when only one package is offered. */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.offer .tab'));
   var show = function (tab) {
