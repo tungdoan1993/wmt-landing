@@ -1,7 +1,7 @@
 {
   "name": "Challenge",
   "kind": "1-phase Challenge",
-  "lead": "Lowest cost. Pass one phase, then earn up to {{maxSplit}} when funded.",
+  "lead": "Pass one phase, then earn up to {{maxSplit}} when funded.",
   "points": [
     "One target: {{challengeTarget}}",
     "Daily loss limit {{dailyLoss}} · Max loss {{maxLoss}}",

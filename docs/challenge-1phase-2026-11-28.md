@@ -1,6 +1,6 @@
 # Challenge tab — 1-phase package (checked 28 Nov 2026)
 
-The landing **Challenge** tab is WMT's official **1-phase** package. Prices and the percentages below are the only Challenge figures on the page. They live in `packages/challenge/data.json` (`challengeTarget`, `dailyLoss`, `maxLoss`) and `site.config.json` (`maxSplit`). The page says "target", not the official "profit target" label, because the content check rejects the word "profit".
+The landing offer is WMT's official **1-phase Challenge** package. Prices and the percentages below are the only Challenge figures on the page. They live in `packages/challenge/data.json` (`challengeTarget`, `dailyLoss`, `maxLoss`) and `site.config.json` (`maxSplit`). The page says "target", not the official "profit target" label, because the content check rejects the word "profit".
 
 ## Cited from the package table
 

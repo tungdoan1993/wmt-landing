@@ -19,7 +19,7 @@ Ad / organic ──► Landing page ──► [Telegram button] ──► BotHel
    The site then sends visitors through `https://r.bothelp.io/tg?domain=…&start=…&utm_source=…&utm_campaign=…&utm_content=<button>&lp_market=…&lp_lang=…` — BotHelp's documented format for passing UTM tags into subscriber fields. Test one link after setup.
    *Until the code is pasted, buttons use plain `t.me/<bot>?start=lp_fa_hero` links (the button name is in the start tag).*
 2. **Create custom fields** on the subscriber card (BotHelp only stores fields that already exist): `lp_market`, `lp_lang`, `experience`, `budget`, `recommended`, `registered`.
-3. **Tags:** `src_landing`, `lang_fa` / `lang_am` / `lang_en`, `exp_new` / `exp_some` / `exp_pro`, `bud_low` / `bud_mid` / `bud_high`, `rec_ch10` / `rec_ch25` / `rec_in10` / `rec_in25`, `clicked_register`, `registered`, `hot`, `handoff_done`, `promo_optout`.
+3. **Tags:** `src_landing`, `lang_fa` / `lang_am` / `lang_en`, `exp_new` / `exp_some` / `exp_pro`, `bud_low` / `bud_mid` / `bud_high`, `rec_ch10` / `rec_ch25` / `rec_ch50`, `clicked_register`, `registered`, `hot`, `handoff_done`, `promo_optout`.
 4. **Button → placement values** sent by the site (`utm_content`): `header`, `hero`, `telegram_section`, `final`, `popup`, `sticky`, `float`, `promo`. Use them to see which part of the page brings leads.
 5. **Register link inside the bot** — always add UTM so purchases can be traced to the bot:
    `https://my.wemastertrade.com/register/?utm_source=telegram&utm_medium=bot_<market>&utm_campaign=<recommended>`
@@ -41,8 +41,8 @@ Ad / organic ──► Landing page ──► [Telegram button] ──► BotHel
 | | Under $100 | $100–$200 | Over $200 |
 |---|---|---|---|
 | **New** | 1-phase Challenge $10K — $45 (`rec_ch10`) | 1-phase Challenge $25K — $115 (`rec_ch25`) | 1-phase Challenge $25K — $115 (`rec_ch25`) |
-| **Some experience** | 1-phase Challenge $10K — $45 (`rec_ch10`) | Instant $10K — $76 (`rec_in10`) | Instant $25K — $196 (`rec_in25`) |
-| **Experienced** | Instant $10K — $76 (`rec_in10`) | Instant $10K — $76 (`rec_in10`) | Instant $25K — $196 (`rec_in25`) + `hot` |
+| **Some experience** | 1-phase Challenge $10K — $45 (`rec_ch10`) | 1-phase Challenge $25K — $115 (`rec_ch25`) | 1-phase Challenge $50K — $225 (`rec_ch50`) |
+| **Experienced** | 1-phase Challenge $10K — $45 (`rec_ch10`) | 1-phase Challenge $25K — $115 (`rec_ch25`) | 1-phase Challenge $50K — $225 (`rec_ch50`) + `hot` |
 
 ---
 
@@ -56,7 +56,7 @@ Stop the sequence the moment `registered` is set (by the sales team or a CRM web
 | D1 | Proof | Market payout video (Iran: $10,116.79 interview · Ethiopia: payout video) | Register |
 | D3 | Objection | "Not an investment — one fee, simulated account. 1-phase Challenge: one target, reward share up to 90% when funded" | Register · Advisor |
 | D5 | Social / community | Short trader story or FAQ answer from the advisor | Advisor |
-| D7 | Offer | Current official promotion (only if one is live) — otherwise Instant "first reward after 1 day" angle | Register |
+| D7 | Offer | Current official promotion (only if one is live) — otherwise the 1-phase Challenge | Register |
 | D14 | Last nudge | "Still thinking? Reply with your question" | Advisor |
 | D15+ | Move to broadcast list | weekly content only | — |
 
@@ -93,8 +93,7 @@ Use `{name}` = subscriber first name, `{plan}` = recommended package text, `{lin
 |---|---|---|---|
 | rec_ch10 | 1-phase $10K Challenge — $45 | چالش یک‌مرحله‌ای $10K — $45 | ባለ 1 ደረጃ የ$10K ቻሌንጅ — $45 |
 | rec_ch25 | 1-phase $25K Challenge — $115 | چالش یک‌مرحله‌ای $25K — $115 | ባለ 1 ደረጃ የ$25K ቻሌንጅ — $115 |
-| rec_in10 | $10K Instant account — $76 | حساب فاند فوری $10K — $76 | የ$10K ፈጣን ሂሳብ — $76 |
-| rec_in25 | $25K Instant account — $196 | حساب فاند فوری $25K — $196 | የ$25K ፈጣን ሂሳብ — $196 |
+| rec_ch50 | 1-phase $50K Challenge — $225 | چالش یک‌مرحله‌ای $50K — $225 | ባለ 1 ደረጃ የ$50K ቻሌንጅ — $225 |
 
 ### D0 +1h — How to start
 - **EN:** 3 steps to start: 1) Register 2) Choose {plan} 3) Pay once and start trading today. Need help? Press "Advisor".
